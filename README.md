@@ -40,6 +40,10 @@ XM **không có nến cuối tuần BTC/ETH trước 2022** và spread crypto 20
   - **Ethereum (`ETHUSD`)**: D1 từ **`2016-11-07`** (`3,178` nến) · Intraday (`M15`, `H1`) từ **`2016-12-05`** (`285,998` nến M15 — 10 năm).
 - 7 gói `mt5_xm_<SYMBOL>.zip`: Toàn bộ file `.hcc` gốc (`2003–2026`) của máy chủ `XMGlobal-MT5 20`.
 
+Bộ dữ liệu chuẩn **Exness MT5** (không mã hóa, ~335 MB) nằm ở GitHub Release **`data-exness-20261212`** (kèm `DATA_EXNESS_README.md`, `install_exness_data.sh`, `SHA256SUMS` và gói báo cáo MT5 mã hóa `s00_mt5_exness_htm_20261212.tar.age`):
+- **`s00_data_exness_20261212.zip`** (70 MB) — 15 file CSV chuẩn UTC+0 (`BTCUSD`/`ETHUSD` `D1/H1/M15/M5` từ `2018-02-09 → 2026-12-12` đủ cuối tuần 24/7; `XAUUSD` `D1/H1/M15/M5` và `USDJPY` `D1/H1/M15` từ `2017-01-03 → 2026-12-11`) kèm `manifest.json`, `specs.csv`, `nguon.csv`; dấu vân tay 4 mã chuẩn `147e397be1375109`.
+- 4 gói `mt5_exness_{BTCUSDm,ETHUSDm,XAUUSDm,USDJPYm}.zip`: Lịch sử `.hcc` M1 gốc để giải nén vào `Bases/<ExnessServer>/history/` cho MT5 Strategy Tester.
+
 ## Bắt đầu (máy mới)
 
 ```bash
@@ -51,6 +55,9 @@ sh scripts/s00.sh unpack-all    # bung bản mới nhất + gói nghiên cứu +
 # 3) dữ liệu giá cho backtest Python (+ lịch sử MT5 XM nếu cần)
 curl -fLO https://github.com/Cao-Thanh-Huy/S00-Edge/releases/download/data-20261101/install_data.sh
 sh install_data.sh ./_giai_ma/S00_EdgeCore_v51_XM "<thư mục bases/XMGlobal-MT5 20>"
+# 4) hoặc bộ dữ liệu chuẩn Exness MT5 (Release data-exness-20261212)
+curl -fLO https://github.com/Cao-Thanh-Huy/S00-Edge/releases/download/data-exness-20261212/install_exness_data.sh
+sh install_exness_data.sh ./data "<tùy_chọn: thư_mục_Bases/Exness-MT5Trial7/history>"
 ```
 
 Chưa có khóa? Tạo bằng `age-keygen -o ~/.s00/age_key.txt` rồi gửi chủ repo dòng `Public key: age1...` (xem `SECURITY.md`).
@@ -178,3 +185,4 @@ Chưa có khóa? Tạo bằng `age-keygen -o ~/.s00/age_key.txt` rồi gửi ch�
 | 0092 | 2026-12-12 | Huy/Antigravity | GHI CHÚ — đóng gói bản vá vận hành thực thi mới nhất cho nhánh thử nghiệm độc lập v5.14.9 (tự thích ứng cửa sổ đóng phiên cuối ngày/ngày lễ, chốt dự phòng theo bộ đếm định kỳ khi mất nhịp tick và ghi nhật ký chẩn đoán), cập nhật cấu hình triển khai chuẩn cùng bot đồng hành v4.97 đã biên dịch sạch; giữ nguyên hoàn toàn bản phát hành live v5.91 |
 | 0093 | 2026-12-12 | Huy/Antigravity | GHI CHÚ — hoàn tất khảo sát đa tài sản và kiểm toán chi phí thực cho mô-đun thử nghiệm độc lập trên hai hạng tài khoản mục tiêu (kèm bộ script kiểm định, mã nguồn EA lab và hai cấu hình mẫu chờ biên dịch kiểm chứng trên MT5; giữ nguyên hoàn toàn bản phát hành live) |
 | 0094 | 2026-12-12 | Huy/Antigravity | GHI CHÚ — hoàn tất đối chiếu và tối ưu đa nhánh cho hạng tài khoản vốn siêu nhỏ (so sánh cả ba nhánh hệ thống, kiểm định ngưỡng vốn sống sót tối thiểu qua các giai đoạn sập mạnh và chi phí stress, đánh giá tương quan ghép danh mục; đóng gói bộ script kiểm định, mã nguồn EA lab v1.10 mặc định tắt parity, tám tệp cấu hình mẫu đã kiểm tự động 11/11 và báo cáo đầy đủ; giữ nguyên hoàn toàn bản phát hành live) |
+| 0095 | 2026-12-12 | Linh/Antigravity | GHI CHÚ — kiểm chứng thực chiến MT5 đa giai đoạn cho mô hình ghép đa nhánh chung một tài khoản vốn siêu nhỏ, biên dịch sạch hai EA phòng lab (khớp đối chiếu tuyệt đối) và đóng gói bộ dữ liệu chuẩn nguồn sàn mới kèm kho lưu trữ báo cáo mã hóa; giữ nguyên hoàn toàn bản phát hành live |

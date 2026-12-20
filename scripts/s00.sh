@@ -1,7 +1,7 @@
 #!/bin/sh
 # S00-Edge — giải mã / đóng gói / nhật ký thử nghiệm. Mã hóa bằng age cho mọi khóa công khai trong keys/recipients.txt.
 #   sh scripts/s00.sh unpack <file.tar.age> [thư_mục_ra]   giải mã + bung (mặc định ./_giai_ma/)
-#   sh scripts/s00.sh unpack-all                            bung bản phát hành mới nhất + gói nghiên cứu + toàn bộ nhật ký
+#   sh scripts/s00.sh unpack-all                            bung bản phát hành mới nhất của 3 nhánh (XM/Exness/S-Gold) + lõi v5.91 + toàn bộ nhật ký
 #   sh scripts/s00.sh pack <nguồn> <ra.tar.age> [tên]     đóng gói + mã hóa (tự bỏ .env, __pycache__, *.pkl)
 #   sh scripts/s00.sh log-new <file.md> <ĐẠT|BÁC|GHI CHÚ> <người>   mã hóa 1 thử nghiệm -> nhat_ky/NNNN.age + thêm dòng vào README
 #   sh scripts/s00.sh log-list                              giải mã & in toàn bộ nhật ký
@@ -46,9 +46,13 @@ case "$1" in
     ;;
   unpack-all)
     need_age
-    rel="$(ls "$ROOT"/releases/*/*.tar.age 2>/dev/null | sort -V | tail -1)"
-    res="$(ls "$ROOT"/research/*.tar.age 2>/dev/null | sort | tail -1)"
-    for f in $rel $res; do sh "$0" unpack "$f"; done
+    rel="$(find "$ROOT/releases" -maxdepth 2 -type f -name '*.tar.age' 2>/dev/null | sort -V | tail -1)"
+    xm_rel="$(find "$ROOT/research" -maxdepth 1 -type f -name 's00_xm_*release*.tar.age' 2>/dev/null | sort -V | tail -1)"
+    ex_rel="$(find "$ROOT/research" -maxdepth 1 -type f -name 's00_exness_*release*.tar.age' 2>/dev/null | sort -V | tail -1)"
+    gsg_rel="$(find "$ROOT/research" -maxdepth 1 -type f \( -name 'gsg_standalone_*live*.tar.age' -o -name 'gsg_standalone_*release*.tar.age' \) 2>/dev/null | sort -V | tail -1)"
+    for f in $rel $xm_rel $ex_rel $gsg_rel; do
+      [ -f "$f" ] && sh "$0" unpack "$f"
+    done
     mkdir -p "$OUT_DEFAULT/nhat_ky"
     for f in "$ROOT"/nhat_ky/*.age; do decrypt "$f" > "$OUT_DEFAULT/nhat_ky/$(basename "$f" .age).md"; done
     echo "== Nhật ký: $OUT_DEFAULT/nhat_ky/ — ĐỌC 0001.md TRƯỚC khi thử bất cứ gì"

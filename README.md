@@ -7,8 +7,8 @@ Không có mật khẩu chung. Quy tắc làm việc: [`AGENTS.md`](AGENTS.md) �
 ## Cấu trúc
 
 ```
-releases/vX.Y/   s00_vXY_<ngày>.tar.age + SHA256SUMS   bản phát hành (python/, mt5/, presets, báo cáo) — không ghi đè tên cũ
-research/        s00_research_<ngày>.tar.age           script + tài liệu + kết quả nhỏ (không kèm dữ liệu giá; phần nặng ở Release lưu trữ)
+releases/vX.Y/   s00_vXY_<ngày>.tar.age + SHA256SUMS   bản phát hành lõi XM v5.0–v5.91 — không ghi đè tên cũ
+research/        *.tar.age + SHA256SUMS                bản phát hành các nhánh mới (Exness, S-Gold, XM v6.0+) & gói nghiên cứu/kiểm định (không kèm dữ liệu giá nặng)
 nhat_ky/         NNNN.age                              MỖI thử nghiệm 1 file — đọc trước khi thử bất cứ gì
 keys/            recipients.txt                        khóa công khai được đọc
 scripts/s00.sh                                         giải mã / đóng gói / nhật ký / kiểm checksum
@@ -44,6 +44,10 @@ Bộ dữ liệu chuẩn **Exness MT5** (không mã hóa, ~335 MB) nằm ở Git
 - **`s00_data_exness_20261212.zip`** (70 MB) — 15 file CSV chuẩn UTC+0 (`BTCUSD`/`ETHUSD` `D1/H1/M15/M5` từ `2018-02-09 → 2026-12-12` đủ cuối tuần 24/7; `XAUUSD` `D1/H1/M15/M5` và `USDJPY` `D1/H1/M15` từ `2017-01-03 → 2026-12-11`) kèm `manifest.json`, `specs.csv`, `nguon.csv`; dấu vân tay 4 mã chuẩn `147e397be1375109`.
 - 4 gói `mt5_exness_{BTCUSDm,ETHUSDm,XAUUSDm,USDJPYm}.zip`: Lịch sử `.hcc` M1 gốc để giải nén vào `Bases/<ExnessServer>/history/` cho MT5 Strategy Tester.
 
+Các GitHub Release dữ liệu Exness bổ sung mới hơn (không mã hóa, không nằm trong lịch sử git):
+- **`data-exness-20261215`** & **`data-exness-20261217`**: Bộ dữ liệu mở rộng & tick thật cho nghiên cứu Python/MT5 (đi kèm bộ công cụ trong `research/exness_golden_kit_20261215.tar.age` và `research/exness_full_data_kit_20261217.tar.age`).
+- **`data-exness-cent-20261220`** *(mới nhất cho tài khoản Cent — nhật ký `0144`)*: Dữ liệu M1 nhiều lớp tài sản và bảng thông số thực tế máy chủ Exness Cent (`*c`), kèm bộ nạp và kiểm tra mã băm trong `research/exness_cent_data_kit_20261220.tar.age`.
+
 ## Bắt đầu (máy mới)
 
 ```bash
@@ -51,7 +55,7 @@ Bộ dữ liệu chuẩn **Exness MT5** (không mã hóa, ~335 MB) nằm ở Git
 # 2) đặt khóa bí mật của bạn ở ~/.s00/age_key.txt  (hoặc đặt biến S00_AGE_KEY trỏ tới file khóa)
 git clone https://github.com/Cao-Thanh-Huy/S00-Edge.git && cd S00-Edge
 sh scripts/s00.sh verify        # kiểm SHA-256 mọi file .age
-sh scripts/s00.sh unpack-all    # bung bản mới nhất + gói nghiên cứu + nhật ký vào ./_giai_ma/ (không bao giờ bị commit)
+sh scripts/s00.sh unpack-all    # bung bản phát hành mới nhất của 3 nhánh (XM/Exness/S-Gold) + lõi v5.91 + toàn bộ nhật ký vào ./_giai_ma/ (không bao giờ bị commit)
 # 3) dữ liệu giá cho backtest Python (+ lịch sử MT5 XM nếu cần)
 curl -fLO https://github.com/Cao-Thanh-Huy/S00-Edge/releases/download/data-20261101/install_data.sh
 sh install_data.sh ./_giai_ma/S00_EdgeCore_v51_XM "<thư mục bases/XMGlobal-MT5 20>"
@@ -64,9 +68,19 @@ Chưa có khóa? Tạo bằng `age-keygen -o ~/.s00/age_key.txt` rồi gửi ch�
 
 ## Bản phát hành
 
+### Bản phát hành hiện hành (3 nhánh)
+
+| Nhánh | Bản chuẩn | File | Trạng thái & ghi chú công khai |
+|---|---|---|---|
+| **Exness Cent** | `S00_Exness_v3.4c` | `research/s00_exness_v34c_cent_release_20261220.tar.age` | **Đang chạy live Exness Cent** (nhật ký `0145–0146`) — đã biên dịch sẵn EA, bộ cấu hình sạch lỗi, dữ liệu lịch, mã băm kiểm toàn vẹn, hướng dẫn cài đặt và hồ sơ đối chiếu MT5 |
+| **S-Gold XM** | `GoldStopGrid Standalone v5.16 V2` | `research/gsg_standalone_v516_v2_live_20261219.tar.age` | **Đang chạy live S-Gold XM** (nhật ký `0140–0141`) — đã biên dịch sẵn EA, cấu hình chuẩn hóa, mã băm toàn vẹn, hướng dẫn cài đặt và hồ sơ kiểm định MT5 |
+| **S-ALL XM** | `S00_XM_v6.0` | `research/s00_xm_v60_release_20261219.tar.age` | **Bản phát hành mới nhất nhánh XM** (nhật ký `0143`) — đã biên dịch sẵn EA hỗ trợ tự nhận diện Micro & Standard, bộ cấu hình sạch lỗi, mã băm toàn vẹn và hồ sơ đối chiếu MT5 |
+
+### Lịch sử phát hành lõi XM (`releases/v5.0 → v5.91`)
+
 | Bản | File | Ghi chú công khai |
 |---|---|---|
-| v5.91 | `releases/v5.91/s00_v591_20261128.tar.age` | Bản đang chạy live — tích hợp hai cải tiến vệ sinh thực thi chọn lọc sau lộ trình kiểm định ba giai đoạn (nhật ký 0062, kiểm chứng MT5 & triển khai live 0063), giữ nguyên kiến trúc lõi v5.9, bổ sung tùy chọn cấu hình cân bằng rủi ro và bot đồng hành v4.71; đã biên dịch EA & bot đồng hành, giữ tương thích ngược tuyệt đối preset cũ |
+| v5.91 | `releases/v5.91/s00_v591_20261128.tar.age` | Bản live lõi v5.x (tiền nhiệm trước `S00_XM_v6.0` ở nhật ký `0143`) — tích hợp hai cải tiến vệ sinh thực thi chọn lọc sau lộ trình kiểm định ba giai đoạn (nhật ký 0062, kiểm chứng MT5 & triển khai live 0063), giữ nguyên kiến trúc lõi v5.9, bổ sung tùy chọn cấu hình cân bằng rủi ro và bot đồng hành v4.71; đã biên dịch EA & bot đồng hành, giữ tương thích ngược tuyệt đối preset cũ |
 | v5.9 | `releases/v5.9/s00_v59_20261127.tar.age` | Bản trước — tổng hợp nâng cấp chọn lọc sau lộ trình nghiên cứu 24 hạng mục và kiểm định loại trừ toàn cục (nhật ký 0060, kiểm chứng MT5, vá vận hành & triển khai live 0061), kế thừa đầy đủ bản vá live 0052–0055, bổ sung cứng hóa vận hành thực thi và bot đồng hành v4.70; đã biên dịch EA & bot đồng hành, giữ tương thích ngược tuyệt đối preset cũ |
 | v5.8 | `releases/v5.8/s00_v58_20261125.tar.age` | Ứng viên kiểm chứng MT5 — bổ sung mở rộng cấu trúc phi-xu-hướng thuần giá sau kiểm định loại trừ diện rộng (nhật ký 0058), kế thừa đầy đủ bản vá vận hành 0052–0055 và bot đồng hành v4.67; kiểm chứng độc lập MT5 0059: tạm hoãn triển khai, giữ nguyên bản live v5.7 ở quy mô vốn hiện tại |
 | v5.7 | `releases/v5.7/s00_v57_20261122.tar.age` | Bản trước — mở rộng đối xứng hai chiều và điều phối chu kỳ vĩ mô nhân quả (nhật ký 0050, kiểm chứng MT5 & triển khai live 0051, vá vận hành & bot đồng hành 0052–0055); đã biên dịch EA & bot đồng hành, giữ tương thích ngược tuyệt đối preset cũ |
@@ -74,6 +88,7 @@ Chưa có khóa? Tạo bằng `age-keygen -o ~/.s00/age_key.txt` rồi gửi ch�
 | v5.5 | `releases/v5.5/s00_v55_20261120.tar.age` | Bản trước — bổ sung mở rộng sau kiểm toán toàn diện vũ trụ thị trường (nhật ký 0046, kiểm chứng MT5 & triển khai live 0047); đã biên dịch EA, giữ tương thích ngược preset cũ & kèm bot đồng hành |
 | v5.4 | `releases/v5.4/s00_v54_20261120.tar.age` | Bản trước — tổng hợp nâng cấp cấu trúc sau rà soát toàn diện (nhật ký 0044, kiểm chứng MT5 & triển khai live 0045); đã biên dịch EA, giữ tương thích ngược preset cũ & kèm bot đồng hành |
 | v5.3 | `releases/v5.3/s00_v53_20261118.tar.age` | Bản trước — hợp nhất nhánh bổ trợ và lớp bảo vệ vận hành thực tế (nhật ký 0042, kiểm chứng MT5 0043); đã biên dịch EA & kèm bot đồng hành |
+| v5.2.1 | `releases/v5.2.1/s00_v521_20261104.tar.age` | Bản trước — vá ổn định vận hành thực tế trên nền v5.2, không đổi logic (nhật ký 0023) |
 | v5.2 | `releases/v5.2/s00_v52_20261103.tar.age` | Bản trước — v5.1.2 + một thay đổi tỉ trọng có điều kiện theo quyết định chủ repo (nhật ký 0017); EA CHƯA biên dịch, preset cũ = v5.1.2 (đọc README trong gói) |
 | v5.1.2 | `releases/v5.1.2/s00_v512_20261103.tar.age` | Bản trước — nâng cấp một chân theo quyết định chủ repo (nhật ký 0016) |
 | v5.1.1 | `releases/v5.1.1/s00_v511_20261102.tar.age` | Bản trước — chiến lược & EA như v5.1, engine Python khớp EA (nhật ký 0008); preset như nhật ký 0003 |

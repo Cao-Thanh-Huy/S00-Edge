@@ -277,3 +277,4 @@ Chưa có khóa? Tạo bằng `age-keygen -o ~/.s00/age_key.txt` rồi gửi ch�
 | 0169 | 2026-12-25 | Huy/OpenCode | BÁC |
 | 0170 | 2026-12-25 | Huy/OpenCode | BÁC |
 | 0171 | 2026-12-25 | Huy/OpenCode | GHI CHU |
+| 0172 | 2026-12-25 | Huy/Antigravity | GHI CHÚ — kiểm toán chống quá khớp, bàn giao đối chiếu MT5 đa nhánh và khung kiểm định độc lập; chi tiết trong nhật ký mã hóa |

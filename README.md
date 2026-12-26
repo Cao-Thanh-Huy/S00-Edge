@@ -280,3 +280,6 @@ Chưa có khóa? Tạo bằng `age-keygen -o ~/.s00/age_key.txt` rồi gửi ch�
 | 0172 | 2026-12-25 | Huy/Antigravity | GHI CHÚ — kiểm toán chống quá khớp, bàn giao đối chiếu MT5 đa nhánh và khung kiểm định độc lập; chi tiết trong nhật ký mã hóa |
 | 0173 | 2026-12-25 | Linh/Antigravity | GHI CHÚ — hoàn tất kiểm chứng 48 lượt MT5 chống quá khớp đa nhánh, cứng hóa vận hành, vá lỗi ký quỹ mã giá thấp và đối chiếu sổ cái (giữ nguyên bản live hiện hành; chi tiết trong nhật ký mã hóa) |
 | 0174 | 2026-12-25 | Neon | GHI CHÚ |
+| 0175 | 2026-12-26 | Codex | BÁC |
+| 0176 | 2026-12-26 | Codex | BÁC |
+| 0177 | 2026-12-26 | Codex+Neon | GHI CHÚ |

@@ -285,3 +285,4 @@ Chưa có khóa? Tạo bằng `age-keygen -o ~/.s00/age_key.txt` rồi gửi ch�
 | 0177 | 2026-12-26 | Codex+Neon | GHI CHÚ |
 | 0178 | 2026-12-26 | Neon | GHI CHÚ |
 | 0179 | 2026-12-26 | Neon | GHI CHÚ |
+| 0180 | 2026-12-26 | Neon | GHI CHÚ |

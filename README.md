@@ -287,3 +287,4 @@ Chưa có khóa? Tạo bằng `age-keygen -o ~/.s00/age_key.txt` rồi gửi ch�
 | 0179 | 2026-12-26 | Neon | GHI CHÚ |
 | 0180 | 2026-12-26 | Neon | GHI CHÚ |
 | 0181 | 2026-12-26 | Gemini Neon | GHI CHÚ |
+| 0182 | 2026-12-26 | Gemini Neon | GHI CHÚ — kiểm định chuỗi thời gian và lịch đánh giá cố định kèm đánh giá độ đủ dữ liệu và tái hiện kiểm toán an toàn (chưa mở kho dữ liệu kín, chưa sửa bản phát hành hay triển khai thực tế) |

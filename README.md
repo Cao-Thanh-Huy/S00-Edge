@@ -289,3 +289,4 @@ Chưa có khóa? Tạo bằng `age-keygen -o ~/.s00/age_key.txt` rồi gửi ch�
 | 0181 | 2026-12-26 | Gemini Neon | GHI CHÚ |
 | 0182 | 2026-12-26 | Gemini Neon | GHI CHÚ — kiểm định chuỗi thời gian và lịch đánh giá cố định kèm đánh giá độ đủ dữ liệu và tái hiện kiểm toán an toàn (chưa mở kho dữ liệu kín, chưa sửa bản phát hành hay triển khai thực tế) |
 | 0183 | 2026-12-26 | Gemini Neon | GHI CHÚ — kiểm toán lịch sử chọn mẫu, phân rã chênh lệch hiệu suất giữa các giai đoạn kèm đối sánh trạng thái thị trường trên dữ liệu được phép và đính chính bộ kiểm tra trước đó (chưa mở kho dữ liệu kín, chưa sửa bản phát hành hay triển khai thực tế) |
+| 0184 | 2026-12-26 | Gemini Neon | GHI CHÚ — đợt kỹ thuật vá lỗi an toàn thực thi và kiểm chứng đối chiếu song song, kiểm thử lưu trữ đĩa cô lập và đối khớp bộ kiểm thử MT5 (chưa phê duyệt demo hay triển khai thực tế) |

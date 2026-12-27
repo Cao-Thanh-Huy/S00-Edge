@@ -296,3 +296,4 @@ Chưa có khóa? Tạo bằng `age-keygen -o ~/.s00/age_key.txt` rồi gửi ch�
 | 0188 | 2026-12-27 | Gemini Neon | GHI CHÚ |
 | 0189 | 2026-12-27 | Codex | GHI CHÚ |
 | 0190 | 2026-12-27 | Codex | GHI CHÚ |
+| 0191 | 2026-12-27 | Codex | GHI CHÚ |

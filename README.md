@@ -295,3 +295,4 @@ Chưa có khóa? Tạo bằng `age-keygen -o ~/.s00/age_key.txt` rồi gửi ch�
 | 0187 | 2026-12-27 | Gemini Neon | GHI CHÚ — hoàn tất bản đính chính kiểm toán bất biến và ghi nhận cổng cô lập ngoại tuyến bị chặn theo quy tắc dừng an toàn (chưa phê duyệt demo hay triển khai thực tế) |
 | 0188 | 2026-12-27 | Gemini Neon | GHI CHÚ |
 | 0189 | 2026-12-27 | Codex | GHI CHÚ |
+| 0190 | 2026-12-27 | Codex | GHI CHÚ |

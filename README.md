@@ -303,3 +303,4 @@ Chưa có khóa? Tạo bằng `age-keygen -o ~/.s00/age_key.txt` rồi gửi ch�
 | 0195 | 2026-12-29 | Huy/Antigravity | ĐẠT |
 | 0196 | 2026-12-29 | Huy/Antigravity | GHI CHÚ — hoàn tất bộ nâng cấp kiểm định chống quá khớp trên Python, cơ chế bảo vệ suy giảm lợi thế trực tuyến mặc định tắt và gói bàn giao đối chiếu MT5 (chưa thay bản live, chưa push) |
 | 0197 | 2026-12-29 | Huy/Antigravity | GHI CHÚ — hoàn tất kiểm chứng MT5 đa giai đoạn, đóng gói bản dựng triển khai, nâng cấp bot Telegram và ghi nhận vận hành thực tế (chi tiết trong nhật ký mã hóa) |
+| 0198 | 2026-12-29 | Huy/Antigravity | GHI CHÚ — hoàn tất nghiên cứu chống quá khớp theo phương pháp quỹ định lượng, tích hợp bộ tự điều phối rủi ro theo biến động trực tuyến mặc định tắt và đóng gói bàn giao kiểm chứng MT5 (chưa thay bản live) |

@@ -301,3 +301,4 @@ Chưa có khóa? Tạo bằng `age-keygen -o ~/.s00/age_key.txt` rồi gửi ch�
 | 0193 | 2026-12-28 | Codex+Neon | GHI CHÚ |
 | 0194 | 2026-12-28 | Gemini Neon | ĐẠT |
 | 0195 | 2026-12-29 | Huy/Antigravity | ĐẠT |
+| 0196 | 2026-12-29 | Huy/Antigravity | GHI CHÚ — hoàn tất bộ nâng cấp kiểm định chống quá khớp trên Python, cơ chế bảo vệ suy giảm lợi thế trực tuyến mặc định tắt và gói bàn giao đối chiếu MT5 (chưa thay bản live, chưa push) |
